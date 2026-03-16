@@ -17,7 +17,7 @@ function getConfig() {
     hubspot: {
       accessToken: process.env.HUBSPOT_ACCESS_TOKEN,
       baseUrl: process.env.HUBSPOT_BASE_URL || "https://api.hubapi.com",
-      portalId: process.env.HUBSPOT_PORTAL_ID || null,
+      portalId: process.env.HUBSPOT_PORTAL_ID || process.env.PORTAL_ID || null,
       properties: {
         needsReengagement:
           process.env.HUBSPOT_CONTACT_NEEDS_REENGAGEMENT_PROPERTY || "needs_reengagement",
