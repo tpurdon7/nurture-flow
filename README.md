@@ -2,6 +2,12 @@
 
 This is a very small Node.js project that runs every hour, finds HubSpot contacts where `needs_reengagement = true`, builds a short follow-up email draft, and sends that draft to the deal owner in Slack.
 
+For Vercel, the hourly cron route is:
+
+```text
+/api/cron/reengagement
+```
+
 ## What it does
 
 Every hour the app:
@@ -53,6 +59,10 @@ src/
   slack.js       Slack app and message sending
   service.js     main business logic
   index.js       server + cron startup
+api/
+  cron/
+    reengagement.js   Vercel cron route
+vercel.json           Vercel cron schedule
 ```
 
 ## Requirements
@@ -89,6 +99,7 @@ Required:
 Common optional values:
 
 - `PORT=3000`
+- `CRON_SECRET=...` to protect the Vercel cron route
 - `HUBSPOT_BASE_URL=https://api.hubapi.com`
 - `HUBSPOT_PORTAL_ID=123456` for the `Open in HubSpot` button
 - `HUBSPOT_CONTACT_NEEDS_REENGAGEMENT_PROPERTY=needs_reengagement`
@@ -137,6 +148,35 @@ You should see logs when:
 - the server starts
 - the hourly sync runs
 - a contact is skipped because it has no deal, no owner, or no Slack mapping
+
+## Vercel cron setup
+
+This repo now includes [/Users/tompurdon/Desktop/hubspot-sender/vercel.json](/Users/tompurdon/Desktop/hubspot-sender/vercel.json) with an hourly cron entry:
+
+```json
+{
+  "crons": [
+    {
+      "path": "/api/cron/reengagement",
+      "schedule": "0 * * * *"
+    }
+  ]
+}
+```
+
+The route Vercel should call is:
+
+```text
+/api/cron/reengagement
+```
+
+If you set `CRON_SECRET` in Vercel project environment variables, Vercel will call the route with:
+
+```text
+Authorization: Bearer <CRON_SECRET>
+```
+
+The handler for that route lives in [/Users/tompurdon/Desktop/hubspot-sender/api/cron/reengagement.js](/Users/tompurdon/Desktop/hubspot-sender/api/cron/reengagement.js).
 
 ## Important note about Slack user mapping
 

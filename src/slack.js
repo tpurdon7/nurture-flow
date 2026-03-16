@@ -1,4 +1,5 @@
 const { App, ExpressReceiver } = require("@slack/bolt");
+const { WebClient } = require("@slack/web-api");
 
 function createSlackApp(config, handlers) {
   const receiver = new ExpressReceiver({
@@ -30,6 +31,12 @@ function createSlackApp(config, handlers) {
   });
 
   return { app, receiver };
+}
+
+function createSlackClient(config) {
+  return {
+    client: new WebClient(config.botToken),
+  };
 }
 
 async function openDmChannel(app, slackUserId) {
@@ -133,6 +140,7 @@ async function sendReengagementMessage(app, channel, payload) {
 
 module.exports = {
   createSlackApp,
+  createSlackClient,
   openDmChannel,
   lookupSlackUserIdByEmail,
   sendReengagementMessage,

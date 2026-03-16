@@ -13,6 +13,7 @@ function getConfig() {
 
   return {
     port: Number(process.env.PORT || 3000),
+    cronSecret: process.env.CRON_SECRET || null,
     hubspot: {
       accessToken: process.env.HUBSPOT_ACCESS_TOKEN,
       baseUrl: process.env.HUBSPOT_BASE_URL || "https://api.hubapi.com",
